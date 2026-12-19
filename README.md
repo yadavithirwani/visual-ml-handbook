@@ -64,7 +64,8 @@ The handbook reads like a textbook, in four parts. Each notebook derives the mat
 |---|---|---|
 | U1 | [**K-means clustering**](notebooks/02_unsupervised/01_kmeans_clustering.ipynb) | assign → move → repeat, the elbow, where k-means fails (and DBSCAN) |
 | U2 | [**PCA**](notebooks/02_unsupervised/02_pca.ipynb) | shadows of data, components as new axes, 64-D digits in 2-D |
-| U3–U5 | *(coming)* | hierarchical clustering & DBSCAN, Gaussian mixtures & EM, **anomaly detection** |
+| U3–U4 | *(coming)* | hierarchical clustering & DBSCAN, Gaussian mixtures & EM |
+| U5 | [**Anomaly detection**](notebooks/02_unsupervised/05_anomaly_detection.ipynb) | robust z (the 1.4826 derived), Mahalanobis & χ², isolation forest and LOF from scratch, PCA reconstruction, alert budgets, contextual time-series alerts |
 | U6 | [**Recommender systems**](notebooks/02_unsupervised/06_recommender_systems.ipynb) | the half-empty ratings grid, item-kNN, matrix factorisation (SGD & ALS derived), NDCG, BPR for clicks, cold start, production pipelines |
 
 ### Part 3 · Reinforcement learning *(coming)*
