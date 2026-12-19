@@ -24,28 +24,29 @@ A free textbook in Jupyter notebooks: **23 chapters** across foundations, superv
 
 I learn best by *seeing* things. Most ML material starts with equations; this handbook starts with an everyday picture, then earns the equations, then writes the code you could reproduce on a whiteboard.
 
-Concepts open with a **🧠 Picture it** analogy before any maths (so far in S11, U3–U6 and R1–R3, with the other chapters being brought up to the same style):
+Every concept in Parts 1–3 opens with a **🧠 Picture it** analogy before any maths. A sample:
 
-| Concept | The picture |
-|---|---|
-| Attention | a library lookup: your question (query) is matched against every book's spine (key), and you read a blend of their contents (values) |
-| Positional encoding | clock hands spinning at different speeds |
-| Multi-head attention | several highlighter pens, each marking a different kind of link |
-| Causal masking | an exam where the answers are printed further down the page |
-| Hierarchical clustering | friend groups merging at a party |
-| DBSCAN | crowds at a festival, seen from a drone |
-| Gaussian mixtures | several spotlights shining on a stage |
-| Why EM converges | climbing a hill in the dark with a tent pole |
-| Isolation forest | 20 questions to corner someone |
-| LOF | lonely in a crowd vs alone in the desert |
-| Contextual anomalies | a coat in May |
-| Matrix factorisation | every film and every viewer gets a few hidden taste dials |
-| Markov decision process | a delivery robot on a slippery warehouse floor |
-| Value iteration | news of the treasure spreading backwards, one square per sweep |
-| Exploration (bandits) | ten new restaurants in a new city |
-| TD learning | updating your arrival-time estimate at every station |
-| Policy gradient | darts with a coach who only says "better or worse than usual" |
-| PPO | a leash on how far one update may move the policy |
+| Ch. | Concept | The picture |
+|---|---|---|
+| S1 | Least squares | every point tied to the line with a spring; squared stretch = stored energy |
+| S2 | Gradient descent / momentum | a hiker in fog feeling the slope / a heavy ball that stops zigzagging |
+| S3 | Cross-entropy | a surprise meter: confident mistakes are the most surprising |
+| S4 | Lasso vs ridge | a diamond's corners stick out on the axes; a circle has none |
+| S5 | Curse of dimensionality | in 100-D an orange is almost all peel |
+| S6 | Decision trees | a game of 20 questions |
+| S7 | Random forests | a crowd guessing sweets in a jar: errors cancel only if nobody copies |
+| S8 | Gradient boosting | golf: each putt aims at the distance that's left |
+| S9 | SVM / kernel trick | the widest road between two neighbourhoods / lifting the tablecloth |
+| S10 | Backpropagation | tracing blame back along an assembly line |
+| S11 | Attention | a library lookup: your query is matched against every book's key, and you read a blend of the values |
+| S11 | Positional encoding | clock hands spinning at different speeds |
+| U3 | DBSCAN | crowds at a festival, seen from a drone |
+| U4 | EM | guessing which coin made each toss, then re-estimating the coins |
+| U5 | Isolation forest | 20 questions to corner someone |
+| U6 | Matrix factorisation | every film and every viewer gets a few hidden taste dials |
+| R1 | Value iteration | news of the treasure spreading backwards, one square per sweep |
+| R2 | Exploration | ten new restaurants in a new city |
+| R3 | Policy gradient / PPO | darts with a coach who says "better or worse than usual" / a leash on each update |
 
 Then every notebook:
 - 📐 **derives the maths** line by line, with numbered equations you can cite and study from a printout
