@@ -12,4 +12,4 @@ jobs:
       - name: Execute every notebook top to bottom
         run: |
           mkdir -p /tmp/out
-          jupyter nbconvert --to notebook --execute --output-dir /tmp/out --ExecutePreprocessor.timeout=600 notebooks/*.ipynb
+          jupyter nbconvert --to notebook --execute --output-dir /tmp/out --ExecutePreprocessor.timeout=600 notebooks/*.ipynb notebooks/*/*.ipynb
