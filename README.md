@@ -4,7 +4,7 @@
 
 ### Machine learning, drawn first, then derived, then built from scratch
 
-A free textbook in Jupyter notebooks: **20 chapters** across foundations, supervised, unsupervised and reinforcement learning.<br/>From linear regression to **GPT-2**, **random forests**, **EM**, **anomaly detection** and **recommender systems**: every idea starts with a picture, every formula is derived line by line, and every algorithm is written from scratch and checked against scikit-learn, SciPy, PyTorch or Hugging Face.
+A free textbook in Jupyter notebooks: **23 chapters** across foundations, supervised, unsupervised and reinforcement learning.<br/>From linear regression to **GPT-2**, **random forests**, **EM**, **anomaly detection** and **recommender systems**: every idea starts with a picture, every formula is derived line by line, and every algorithm is written from scratch and checked against scikit-learn, SciPy, PyTorch or Hugging Face.
 
 [![Notebooks run](https://github.com/yadavithirwani/visual-ml-handbook/actions/workflows/notebooks.yml/badge.svg)](https://github.com/yadavithirwani/visual-ml-handbook/actions/workflows/notebooks.yml)
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)](#-quickstart)
@@ -24,7 +24,7 @@ A free textbook in Jupyter notebooks: **20 chapters** across foundations, superv
 
 I learn best by *seeing* things. Most ML material starts with equations; this handbook starts with an everyday picture, then earns the equations, then writes the code you could reproduce on a whiteboard.
 
-Concepts open with a **🧠 Picture it** analogy before any maths (so far in S11 and U3–U6, with the other chapters being brought up to the same style):
+Concepts open with a **🧠 Picture it** analogy before any maths (so far in S11, U3–U6 and R1–R3, with the other chapters being brought up to the same style):
 
 | Concept | The picture |
 |---|---|
@@ -40,6 +40,12 @@ Concepts open with a **🧠 Picture it** analogy before any maths (so far in S11
 | LOF | lonely in a crowd vs alone in the desert |
 | Contextual anomalies | a coat in May |
 | Matrix factorisation | every film and every viewer gets a few hidden taste dials |
+| Markov decision process | a delivery robot on a slippery warehouse floor |
+| Value iteration | news of the treasure spreading backwards, one square per sweep |
+| Exploration (bandits) | ten new restaurants in a new city |
+| TD learning | updating your arrival-time estimate at every station |
+| Policy gradient | darts with a coach who only says "better or worse than usual" |
+| PPO | a leash on how far one update may move the policy |
 
 Then every notebook:
 - 📐 **derives the maths** line by line, with numbered equations you can cite and study from a printout
@@ -89,19 +95,22 @@ The handbook reads like a textbook, in four parts.
 | U5 | [**Anomaly detection**](notebooks/02_unsupervised/05_anomaly_detection.ipynb) | robust z (the 1.4826 derived), Mahalanobis & χ², isolation forest and LOF from scratch, PCA reconstruction, alert budgets, contextual time-series alerts |
 | U6 | [**Recommender systems**](notebooks/02_unsupervised/06_recommender_systems.ipynb) | the half-empty ratings grid, item-kNN, matrix factorisation (SGD & ALS derived), NDCG, BPR for clicks, cold start, production pipelines |
 
-### Part 3 · Reinforcement learning *(being written now)*
+### Part 3 · Reinforcement learning
 
 | # | Notebook | Inside |
 |---|---|---|
-| R1 | **MDPs & dynamic programming** | the Bellman equations derived, value iteration and policy iteration from scratch, why discounting converges (contraction proof) |
-| R2 | **Q-learning & SARSA** | temporal-difference learning, ε-greedy exploration, the cliff walk where the safe and the greedy agent disagree |
-| R3 | **Policy gradients (REINFORCE)** | the log-derivative trick derived, baselines and variance, a policy that learns to balance a pole |
+| R1 | [**MDPs & dynamic programming**](notebooks/03_reinforcement/01_mdp_dynamic_programming.ipynb) | Bellman equations derived, value & policy iteration from scratch, the contraction proof, the policy improvement theorem, a slippery warehouse, and an inventory MDP that rediscovers the (s, S) restocking rule |
+| R2 | [**Bandits, Q-learning & SARSA**](notebooks/03_reinforcement/02_q_learning_sarsa.ipynb) | ε-greedy, UCB (from Hoeffding) and Thompson sampling vs a classic A/B test, TD learning, SARSA vs Q-learning on the cliff walk (checked against DP), expected SARSA, DQN in equations |
+| R3 | [**Policy gradients, PPO & RLHF**](notebooks/03_reinforcement/03_policy_gradients.ipynb) | the log-derivative trick, baselines proved unbiased and measured, REINFORCE balancing a cart-pole simulated in NumPy, actor-critic, PPO's clipped objective, how RLHF / GRPO / DPO train LLMs |
 
 ## 🖼️ A few pages
 
 <table>
 <tr>
 <td align="center"><img src="assets/em_steps.png" width="820" alt="EM iterations for a Gaussian mixture"/><br/><sub>U4 · EM finding three Gaussians; blended colours are points the model is unsure about, and the likelihood never goes down</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="assets/mdp_slip.png" width="820" alt="Optimal warehouse policies at 0, 20 and 50 percent slip"/><br/><sub>R1 · the same map at 0%, 20% and 50% slip: the optimal robot moves away from the dock edge, and at 50% it learns to push into the wall</sub></td>
 </tr>
 </table>
 <table>
@@ -135,6 +144,9 @@ Asked to code or derive one of these without an AI assistant? Here's where each 
 | **EM for a Gaussian mixture**, and why it converges | U4 |
 | isolation forest, LOF, Mahalanobis distance | U5 |
 | matrix factorisation (SGD and ALS), BPR, NDCG | U6 |
+| the Bellman equations, value iteration, why it converges | R1 |
+| Thompson sampling / UCB vs an A/B test; Q-learning vs SARSA | R2 |
+| the policy gradient, PPO's clipped loss, RLHF / GRPO / DPO | R3 |
 
 ```mermaid
 flowchart LR
