@@ -65,35 +65,48 @@ The handbook reads like a textbook, in four parts.
 flowchart TB
     subgraph P0["Part 0 · Foundations"]
         direction LR
-        F1["F1 · Math toolkit"]
-        F2["F2 · Messy real-world data"]
-        F3["F3 · Evaluation metrics"]
+        F1["F1 · Math toolkit"] ~~~ F2["F2 · Messy real-world data"] ~~~ F3["F3 · Evaluation metrics"]
     end
     subgraph P1["Part 1 · Supervised learning"]
-        direction LR
-        S1["S1 · Linear regression"] --> S2["S2 · Gradient descent"] --> S3["S3 · Logistic regression"] --> S4["S4 · Regularisation"]
-        S4 --> S5["S5 · k-NN & naive Bayes"]
-        S4 --> S6["S6 · Decision trees"] --> S7["S7 · Random forests"] --> S8["S8 · Gradient boosting"]
-        S3 --> S9["S9 · SVM"]
-        S2 --> S10["S10 · Neural networks"] --> S11["S11 · Transformers & GPT-2"]
+        direction TB
+        subgraph LIN["linear models"]
+            direction LR
+            S1["S1 · Linear regression"] --> S2["S2 · Gradient descent"] --> S3["S3 · Logistic regression"] --> S4["S4 · Regularisation"]
+        end
+        subgraph OTHER["neighbours, probabilities, margins"]
+            direction LR
+            S5["S5 · k-NN & naive Bayes"] ~~~ S9["S9 · SVM"]
+        end
+        subgraph TREES["trees & ensembles"]
+            direction LR
+            S6["S6 · Decision trees"] --> S7["S7 · Random forests"] --> S8["S8 · Gradient boosting"]
+        end
+        subgraph DEEP["deep learning"]
+            direction LR
+            S10["S10 · Neural networks"] --> S11["S11 · Transformers & GPT-2"]
+        end
+        LIN --> OTHER --> TREES --> DEEP
     end
     subgraph P2["Part 2 · Unsupervised learning"]
-        direction LR
-        U1["U1 · K-means"] --> U3["U3 · Hierarchical & DBSCAN"]
-        U1 --> U4["U4 · Gaussian mixtures & EM"] --> U5["U5 · Anomaly detection"]
-        U2["U2 · PCA"] --> U5
-        U2 --> U6["U6 · Recommender systems"]
+        direction TB
+        subgraph CL["clustering"]
+            direction LR
+            U1["U1 · K-means"] --> U3["U3 · Hierarchical & DBSCAN"] --> U4["U4 · Gaussian mixtures & EM"]
+        end
+        subgraph DR["structure & applications"]
+            direction LR
+            U2["U2 · PCA"] --> U5["U5 · Anomaly detection"] ~~~ U6["U6 · Recommender systems"]
+        end
+        CL --> DR
     end
     subgraph P3["Part 3 · Reinforcement learning"]
         direction LR
         R1["R1 · MDPs & dynamic programming"] --> R2["R2 · Bandits, Q-learning & SARSA"] --> R3["R3 · Policy gradients, PPO & RLHF"]
     end
-    P0 --> P1
-    P0 --> P2
-    P1 --> P3
+    P0 --> P1 --> P2 --> P3
 ```
 
-Arrows show what each notebook builds on; every chapter is listed with a link in the tables below.
+Read it top to bottom: each part is split into tracks, and arrows inside a track show what each chapter builds on. Every chapter is linked in the tables below.
 
 **New to ML?** F1 → S1 → S2 → S3 → S10 → S11 is the shortest path from a straight line to GPT-2. **Working with client data?** Start with F2 and F3, then S7. **Preparing for interviews?** Use the [interview map](#-interview-mode) further down, and every notebook's interview corner.
 
