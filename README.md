@@ -2,17 +2,19 @@
 
 # 🎨 The Visual ML Handbook
 
-### Machine learning from zero, one picture at a time
+### Machine learning, drawn first, then derived, then built from scratch
 
-Supervised, unsupervised and reinforcement learning, from **gradient descent** to **random forests** to **your own neural network**.<br/>Every idea is drawn, derived step by step, built from scratch, then checked against scikit-learn.
+A free textbook in Jupyter notebooks: **20 chapters** across foundations, supervised, unsupervised and reinforcement learning.<br/>From linear regression to **GPT-2**, **random forests**, **EM**, **anomaly detection** and **recommender systems**: every idea starts with a picture, every formula is derived line by line, and every algorithm is written from scratch and checked against scikit-learn, SciPy, PyTorch or Hugging Face.
 
+[![Notebooks run](https://github.com/yadavithirwani/visual-ml-handbook/actions/workflows/notebooks.yml/badge.svg)](https://github.com/yadavithirwani/visual-ml-handbook/actions/workflows/notebooks.yml)
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)](#-quickstart)
 [![NumPy](https://img.shields.io/badge/built_from_scratch-NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)](notebooks/)
+[![PyTorch](https://img.shields.io/badge/GPT--2_in-PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)](notebooks/01_supervised/11_transformers_gpt2.ipynb)
 [![scikit-learn](https://img.shields.io/badge/checked_with-scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)](notebooks/)
-[![Beginner friendly](https://img.shields.io/badge/level-beginner_friendly-2ea44f?style=for-the-badge)](#%EF%B8%8F-the-path)
 [![Contributions welcome](https://img.shields.io/badge/contributions-welcome-ff69b4?style=for-the-badge)](CONTRIBUTING.md)
 
-<img src="assets/gradient_descent.gif" width="560" alt="Gradient descent walking down a loss surface while the fitted line improves"/>
+<img src="assets/attention_it_animal.png" width="720" alt="Attention from the word 'it' lands mostly on 'animal' in 'the animal didn't cross the street because it was tired'"/>
+<br/><sub>S11 · where the word "it" looks: 67% of its attention lands on "animal"</sub>
 
 </div>
 
@@ -20,19 +22,37 @@ Supervised, unsupervised and reinforcement learning, from **gradient descent** t
 
 ## ✨ Why this exists
 
-I learn best by *seeing* things. Most ML material starts with equations; this handbook starts with a picture, an everyday analogy ("a hiker in fog", "a game of 20 questions", "a teapot's shadow"), and code small enough to read in one sitting. The maths comes after, once you already know what it's describing.
+I learn best by *seeing* things. Most ML material starts with equations; this handbook starts with an everyday picture, then earns the equations, then writes the code you could reproduce on a whiteboard.
 
-Every notebook:
-- 🖼️ **shows before it tells**: plots, animations-in-panels, and "watch it learn" snapshots
-- 🧱 **builds it from scratch** in NumPy, then checks the answer against scikit-learn
-- 💥 **breaks it on purpose**: too-big learning rates, overfitting, bad starts, so you learn the failure modes
-- 🎯 ends with a **recap table** and ✍️ **try-it exercises**
-- 📐 **goes to the maths**: every formula derived line by line, deep enough to study from a printout
-- 🔌 runs **offline on a laptop**: no GPU, no downloads, no API keys
+Concepts open with a **🧠 Picture it** analogy before any maths (so far in S11 and U3–U6, with the other chapters being brought up to the same style):
+
+| Concept | The picture |
+|---|---|
+| Attention | a library lookup: your question (query) is matched against every book's spine (key), and you read a blend of their contents (values) |
+| Positional encoding | clock hands spinning at different speeds |
+| Multi-head attention | several highlighter pens, each marking a different kind of link |
+| Causal masking | an exam where the answers are printed further down the page |
+| Hierarchical clustering | friend groups merging at a party |
+| DBSCAN | crowds at a festival, seen from a drone |
+| Gaussian mixtures | several spotlights shining on a stage |
+| Why EM converges | climbing a hill in the dark with a tent pole |
+| Isolation forest | 20 questions to corner someone |
+| LOF | lonely in a crowd vs alone in the desert |
+| Contextual anomalies | a coat in May |
+| Matrix factorisation | every film and every viewer gets a few hidden taste dials |
+
+Then every notebook:
+- 📐 **derives the maths** line by line, with numbered equations you can cite and study from a printout
+- 🧱 **builds it from scratch** in readable NumPy (or PyTorch for GPT-2)
+- ✅ **proves it's right**: the from-scratch version is checked against the library (same tree splits, same support vectors, GPT-2 logits within 1e-7)
+- 💥 **breaks it on purpose**: bad learning rates, leakage, collapsing covariances, masking outliers
+- 🏢 **meets messy real data**: client-style extracts, imbalance, cold start, alert budgets, explaining results to a non-technical client
+- 🎯 ends with an **interview corner** (questions + write-it-from-memory code) and ✍️ exercises
+- 🔌 runs **offline on a CPU laptop**; CI executes all of them on every push
 
 ## 🗺️ The path
 
-The handbook reads like a textbook, in four parts. Each notebook derives the maths step by step (numbered equations you can cite), builds the algorithm from scratch in readable NumPy, checks it against scikit-learn or PyTorch, then covers hyperparameters, messy real-world data and an **interview corner** with write-it-from-memory code.
+The handbook reads like a textbook, in four parts.
 
 ### Part 0 · Foundations
 
@@ -69,16 +89,52 @@ The handbook reads like a textbook, in four parts. Each notebook derives the mat
 | U5 | [**Anomaly detection**](notebooks/02_unsupervised/05_anomaly_detection.ipynb) | robust z (the 1.4826 derived), Mahalanobis & χ², isolation forest and LOF from scratch, PCA reconstruction, alert budgets, contextual time-series alerts |
 | U6 | [**Recommender systems**](notebooks/02_unsupervised/06_recommender_systems.ipynb) | the half-empty ratings grid, item-kNN, matrix factorisation (SGD & ALS derived), NDCG, BPR for clicks, cold start, production pipelines |
 
-### Part 3 · Reinforcement learning *(coming)*
+### Part 3 · Reinforcement learning *(being written now)*
 
-MDPs and the Bellman equations, value & policy iteration, Q-learning, policy gradients.
+| # | Notebook | Inside |
+|---|---|---|
+| R1 | **MDPs & dynamic programming** | the Bellman equations derived, value iteration and policy iteration from scratch, why discounting converges (contraction proof) |
+| R2 | **Q-learning & SARSA** | temporal-difference learning, ε-greedy exploration, the cliff walk where the safe and the greedy agent disagree |
+| R3 | **Policy gradients (REINFORCE)** | the log-derivative trick derived, baselines and variance, a policy that learns to balance a pole |
+
+## 🖼️ A few pages
 
 <table>
 <tr>
-<td align="center"><img src="assets/kmeans.gif" width="330" alt="k-means iterations"/><br/><sub>U1 · k-means finding three groups</sub></td>
-<td align="center"><img src="assets/neural_net.gif" width="340" alt="neural network decision boundary forming"/><br/><sub>S10 · a 16-neuron NumPy network learning</sub></td>
+<td align="center"><img src="assets/em_steps.png" width="820" alt="EM iterations for a Gaussian mixture"/><br/><sub>U4 · EM finding three Gaussians; blended colours are points the model is unsure about, and the likelihood never goes down</sub></td>
 </tr>
 </table>
+<table>
+<tr>
+<td align="center"><img src="assets/dbscan.png" width="410" alt="DBSCAN on two moons with noise, and the k-distance plot"/><br/><sub>U3 · DBSCAN: core, border and noise points; choosing ε at the elbow</sub></td>
+<td align="center"><img src="assets/svm_kernel.png" width="410" alt="Rings become separable after lifting to 3-D"/><br/><sub>S9 · the kernel trick: lift the rings and a flat plane separates them</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="assets/isolation_forest.png" width="410" alt="Isolation forest anomaly score map"/><br/><sub>U5 · isolation forest: loners take fewer questions to isolate</sub></td>
+<td align="center"><img src="assets/kmeans.gif" width="300" alt="k-means iterations"/> <img src="assets/neural_net.gif" width="300" alt="neural network decision boundary forming"/><br/><sub>U1 · k-means · S10 · a NumPy network learning</sub></td>
+</tr>
+</table>
+
+## 🎤 Interview mode
+
+Asked to code or derive one of these without an AI assistant? Here's where each is built, line by line:
+
+| "Write / derive …" | Where |
+|---|---|
+| linear regression's normal equation, and why gradient descent converges | S1, S2 |
+| logistic regression's gradient and Hessian; Newton's method | S3 |
+| ridge, lasso (coordinate descent), the bias–variance decomposition | S4 |
+| a decision tree (Gini / entropy splits), a random forest with OOB scoring | S6, S7 |
+| gradient boosting and XGBoost's gain formula | S8 |
+| the SVM dual and the kernel trick | S9 |
+| backprop for a small network | S10 |
+| scaled dot-product attention, multi-head attention, **GPT-2** | S11 |
+| precision vs recall, ROC/PR AUC, choosing a threshold by cost | F3 |
+| **k-means**, hierarchical clustering, **DBSCAN**, silhouette | U1, U3 |
+| PCA via SVD | U2 |
+| **EM for a Gaussian mixture**, and why it converges | U4 |
+| isolation forest, LOF, Mahalanobis distance | U5 |
+| matrix factorisation (SGD and ALS), BPR, NDCG | U6 |
 
 ```mermaid
 flowchart LR
@@ -89,12 +145,15 @@ flowchart LR
     S4 --> S6[S6 Trees] --> S7[S7 Random forests] --> S8[S8 Boosting]
     S3 --> S9[S9 SVM]
     S2 --> S10[S10 Neural nets] --> S11[S11 Transformers & GPT-2]
-    U2 --> U6[U6 Recommenders]
-    F1 --> U2[U2 PCA]
-    S2 --> U1[U1 K-means]
+    F1 --> U2[U2 PCA] --> U6[U6 Recommenders]
+    S2 --> U1[U1 K-means] --> U3[U3 Hierarchical & DBSCAN]
+    U1 --> U4[U4 Gaussian mixtures & EM] --> U5[U5 Anomaly detection]
+    U2 --> U5
+    F1 --> R1[R1 MDPs & Bellman] --> R2[R2 Q-learning] --> R3[R3 Policy gradients]
+    S10 --> R3
 ```
 
-**New to ML?** F1 → S1 → S2 → S3 → S10 is the shortest path to neural networks. **Preparing for interviews?** Every notebook ends with an interview corner.
+**New to ML?** F1 → S1 → S2 → S3 → S10 → S11 is the shortest path from a straight line to GPT-2. **Working with client data?** Start with F2 and F3, then S7. **Preparing for interviews?** Use the table above, and every notebook's interview corner.
 
 ## 🚀 Quickstart
 
@@ -106,7 +165,7 @@ pip install -r requirements.txt
 jupyter lab notebooks/
 ```
 
-Or just read them on GitHub: every notebook is saved with its plots.
+Or just read them on GitHub: every notebook is saved with its plots. GPT-2's weight-loading cell uses `transformers` if it's installed and skips gracefully if not.
 
 ## 🤝 Contribute (yes, you, even as a beginner)
 
