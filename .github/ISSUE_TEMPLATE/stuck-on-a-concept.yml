@@ -1,0 +1,31 @@
+name: "😵 I'm stuck on a concept"
+description: "Something didn't click? Ask here. There are no silly questions; your confusion becomes the next explanation or notebook."
+labels: ["question", "explain-better"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for asking! If something confused you, it has confused many others too.
+        The best answers here get turned into pictures and notebook sections, with credit to you.
+  - type: input
+    id: concept
+    attributes:
+      label: Which concept?
+      placeholder: "e.g. why does the learning rate make the loss explode?"
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where did you get stuck?
+      placeholder: "e.g. notebook 02, section 2"
+  - type: textarea
+    id: understood
+    attributes:
+      label: What do you understand so far, in your own words?
+      description: Even a half-formed guess helps us see where the explanation broke.
+  - type: textarea
+    id: picture
+    attributes:
+      label: What picture or example would have helped?
+      description: Optional, but these ideas are gold.

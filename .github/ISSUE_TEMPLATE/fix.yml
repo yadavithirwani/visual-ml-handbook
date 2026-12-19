@@ -1,0 +1,16 @@
+name: "🐞 Fix something"
+description: "A typo, a wrong number, a broken cell, a confusing sentence."
+labels: ["fix"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Notebook and section
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What's wrong, and what should it say?
+    validations:
+      required: true

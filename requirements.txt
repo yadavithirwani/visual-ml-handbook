@@ -1,0 +1,7 @@
+numpy>=1.26
+matplotlib>=3.8
+scikit-learn>=1.10
+jupyterlab>=4
+nbconvert>=7
+ipykernel>=6
+pillow>=10

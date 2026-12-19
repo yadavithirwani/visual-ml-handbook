@@ -1,0 +1,15 @@
+name: notebooks run
+on: [push, pull_request]
+jobs:
+  execute:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Execute every notebook top to bottom
+        run: |
+          mkdir -p /tmp/out
+          jupyter nbconvert --to notebook --execute --output-dir /tmp/out --ExecutePreprocessor.timeout=600 notebooks/*.ipynb

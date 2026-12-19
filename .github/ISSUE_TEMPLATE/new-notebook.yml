@@ -1,0 +1,28 @@
+name: "📓 Propose a notebook"
+description: "Suggest (or volunteer to write) a new visual notebook."
+labels: ["new-notebook"]
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Topic
+      placeholder: "e.g. Support vector machines"
+    validations:
+      required: true
+  - type: textarea
+    id: picture
+    attributes:
+      label: The one picture that makes it click
+      description: Every notebook here is built around visuals. What's the key image?
+    validations:
+      required: true
+  - type: textarea
+    id: outline
+    attributes:
+      label: Rough outline
+      placeholder: "1. intuition  2. from scratch in NumPy  3. library version  4. where it breaks"
+  - type: dropdown
+    id: write
+    attributes:
+      label: Do you want to write it?
+      options: ["Yes, I'll open a PR", "I'd like to pair on it", "No, just suggesting"]
