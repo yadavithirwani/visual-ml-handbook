@@ -56,7 +56,7 @@ The handbook reads like a textbook, in four parts. Each notebook derives the mat
 | S8 | [**Gradient boosting**](notebooks/01_supervised/08_gradient_boosting.ipynb) | functional gradient descent, **XGBoost gain formula derived** and built, early stopping, monotonic constraints |
 | S9 | [**Support vector machines**](notebooks/01_supervised/09_svm.ipynb) | margin, hinge loss, the dual via KKT, kernel trick, kernel SVM from scratch |
 | S10 | [**Build your own neural network**](notebooks/01_supervised/10_neural_networks.ipynb) | ReLU, backprop as a table, gradient checking, a NumPy net learning the moons |
-| S11 | GPT-2 from scratch *(coming)* | attention maths, causal masks, a tiny GPT trained on a laptop |
+| S11 | [**Transformers & GPT-2 from scratch**](notebooks/01_supervised/11_transformers_gpt2.ipynb) | *Attention Is All You Need* explained with pictures: BPE, positional clocks, √d_k derived, multi-head, GPT-2 in ~100 lines (logits match Hugging Face), a tiny GPT trained on a laptop |
 
 ### Part 2 · Unsupervised learning
 
@@ -64,7 +64,8 @@ The handbook reads like a textbook, in four parts. Each notebook derives the mat
 |---|---|---|
 | U1 | [**K-means clustering**](notebooks/02_unsupervised/01_kmeans_clustering.ipynb) | assign → move → repeat, the elbow, where k-means fails (and DBSCAN) |
 | U2 | [**PCA**](notebooks/02_unsupervised/02_pca.ipynb) | shadows of data, components as new axes, 64-D digits in 2-D |
-| U3+ | *(coming)* | hierarchical clustering, Gaussian mixtures & EM, **anomaly detection**, **recommender systems** |
+| U3–U5 | *(coming)* | hierarchical clustering & DBSCAN, Gaussian mixtures & EM, **anomaly detection** |
+| U6 | [**Recommender systems**](notebooks/02_unsupervised/06_recommender_systems.ipynb) | the half-empty ratings grid, item-kNN, matrix factorisation (SGD & ALS derived), NDCG, BPR for clicks, cold start, production pipelines |
 
 ### Part 3 · Reinforcement learning *(coming)*
 
@@ -85,7 +86,8 @@ flowchart LR
     S1 --> S2[S2 Gradient descent] --> S3[S3 Logistic regression] --> S4[S4 Regularisation]
     S4 --> S6[S6 Trees] --> S7[S7 Random forests] --> S8[S8 Boosting]
     S3 --> S9[S9 SVM]
-    S2 --> S10[S10 Neural nets] --> S11[S11 GPT-2]
+    S2 --> S10[S10 Neural nets] --> S11[S11 Transformers & GPT-2]
+    U2 --> U6[U6 Recommenders]
     F1 --> U2[U2 PCA]
     S2 --> U1[U1 K-means]
 ```
@@ -119,7 +121,6 @@ This handbook is meant to grow. **You don't need to be an expert**: the best exp
 | t-SNE & UMAP | why digits separate when PCA can't |
 | Convolutional neural networks | a filter sliding over an image, lighting up on edges |
 | Your network in PyTorch | S10 in 10 lines, with autograd |
-| Attention & Transformers | a heatmap of which words look at which |
 | Time-series forecasting basics | lags, seasonality, and the "don't peek at the future" rule |
 | Bias & fairness | same accuracy, very different error rates per group |
 
