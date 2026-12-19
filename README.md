@@ -61,6 +61,42 @@ Then every notebook:
 
 The handbook reads like a textbook, in four parts.
 
+```mermaid
+flowchart TB
+    subgraph P0["Part 0 · Foundations"]
+        direction LR
+        F1["F1 · Math toolkit"]
+        F2["F2 · Messy real-world data"]
+        F3["F3 · Evaluation metrics"]
+    end
+    subgraph P1["Part 1 · Supervised learning"]
+        direction LR
+        S1["S1 · Linear regression"] --> S2["S2 · Gradient descent"] --> S3["S3 · Logistic regression"] --> S4["S4 · Regularisation"]
+        S4 --> S5["S5 · k-NN & naive Bayes"]
+        S4 --> S6["S6 · Decision trees"] --> S7["S7 · Random forests"] --> S8["S8 · Gradient boosting"]
+        S3 --> S9["S9 · SVM"]
+        S2 --> S10["S10 · Neural networks"] --> S11["S11 · Transformers & GPT-2"]
+    end
+    subgraph P2["Part 2 · Unsupervised learning"]
+        direction LR
+        U1["U1 · K-means"] --> U3["U3 · Hierarchical & DBSCAN"]
+        U1 --> U4["U4 · Gaussian mixtures & EM"] --> U5["U5 · Anomaly detection"]
+        U2["U2 · PCA"] --> U5
+        U2 --> U6["U6 · Recommender systems"]
+    end
+    subgraph P3["Part 3 · Reinforcement learning"]
+        direction LR
+        R1["R1 · MDPs & dynamic programming"] --> R2["R2 · Bandits, Q-learning & SARSA"] --> R3["R3 · Policy gradients, PPO & RLHF"]
+    end
+    P0 --> P1
+    P0 --> P2
+    P1 --> P3
+```
+
+Arrows show what each notebook builds on; every chapter is listed with a link in the tables below.
+
+**New to ML?** F1 → S1 → S2 → S3 → S10 → S11 is the shortest path from a straight line to GPT-2. **Working with client data?** Start with F2 and F3, then S7. **Preparing for interviews?** Use the [interview map](#-interview-mode) further down, and every notebook's interview corner.
+
 ### Part 0 · Foundations
 
 | # | Notebook | Inside |
@@ -149,24 +185,6 @@ Asked to code or derive one of these without an AI assistant? Here's where each 
 | Thompson sampling / UCB vs an A/B test; Q-learning vs SARSA | R2 |
 | the policy gradient, PPO's clipped loss, RLHF / GRPO / DPO | R3 |
 
-```mermaid
-flowchart LR
-    F1[F1 Math] --> S1[S1 Linear regression]
-    F2[F2 Messy data] --> S7
-    F3[F3 Metrics] --> S3
-    S1 --> S2[S2 Gradient descent] --> S3[S3 Logistic regression] --> S4[S4 Regularisation]
-    S4 --> S6[S6 Trees] --> S7[S7 Random forests] --> S8[S8 Boosting]
-    S3 --> S9[S9 SVM]
-    S2 --> S10[S10 Neural nets] --> S11[S11 Transformers & GPT-2]
-    F1 --> U2[U2 PCA] --> U6[U6 Recommenders]
-    S2 --> U1[U1 K-means] --> U3[U3 Hierarchical & DBSCAN]
-    U1 --> U4[U4 Gaussian mixtures & EM] --> U5[U5 Anomaly detection]
-    U2 --> U5
-    F1 --> R1[R1 MDPs & Bellman] --> R2[R2 Q-learning] --> R3[R3 Policy gradients]
-    S10 --> R3
-```
-
-**New to ML?** F1 → S1 → S2 → S3 → S10 → S11 is the shortest path from a straight line to GPT-2. **Working with client data?** Start with F2 and F3, then S7. **Preparing for interviews?** Use the table above, and every notebook's interview corner.
 
 ## 🚀 Quickstart
 
