@@ -4,7 +4,7 @@
 
 ### Machine learning from zero, one picture at a time
 
-From **gradient descent** to **PCA** to **building your own neural network in NumPy**.<br/>Every idea is drawn before it's derived, built from scratch, then checked against scikit-learn.
+Supervised, unsupervised and reinforcement learning, from **gradient descent** to **random forests** to **your own neural network**.<br/>Every idea is drawn, derived step by step, built from scratch, then checked against scikit-learn.
 
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)](#-quickstart)
 [![NumPy](https://img.shields.io/badge/built_from_scratch-NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)](notebooks/)
@@ -27,43 +27,70 @@ Every notebook:
 - 🧱 **builds it from scratch** in NumPy, then checks the answer against scikit-learn
 - 💥 **breaks it on purpose**: too-big learning rates, overfitting, bad starts, so you learn the failure modes
 - 🎯 ends with a **recap table** and ✍️ **try-it exercises**
-- 🔌 runs **offline in under a minute**: no GPU, no downloads, no API keys
+- 📐 **goes to the maths**: every formula derived line by line, deep enough to study from a printout
+- 🔌 runs **offline on a laptop**: no GPU, no downloads, no API keys
 
 ## 🗺️ The path
 
-| # | Notebook | You'll see | Time |
-|---|---|---|---|
-| 01 | [**Your first model: fitting a line**](notebooks/01_your_first_model.ipynb) | Models as formulas with knobs, residuals, MSE, **the loss landscape** | 20 min |
-| 02 | [**Gradient descent**](notebooks/02_gradient_descent.ipynb) | Learning rates that crawl / work / explode, **why feature scaling matters**, SGD & mini-batches, momentum | 30 min |
-| 03 | [**Logistic regression**](notebooks/03_logistic_regression.ipynb) | Sigmoid, cross-entropy vs MSE, **a decision boundary swinging into place**, probability maps | 25 min |
-| 04 | [**Overfitting & regularisation**](notebooks/04_overfitting_and_regularization.ipynb) | The U-shaped curve, ridge vs lasso, learning curves, **cross-validation** | 25 min |
-| 05 | [**Trees & ensembles**](notebooks/05_trees_and_ensembles.ipynb) | Gini impurity, random forests voting, **gradient boosting tree by tree** | 30 min |
-| 06 | [**Measuring models**](notebooks/06_measuring_models.ipynb) | The accuracy trap, confusion matrix, **precision vs recall vs threshold**, ROC & PR curves | 20 min |
-| 07 | [**K-means clustering**](notebooks/07_kmeans_clustering.ipynb) | Assign → move → repeat, the elbow, **where k-means fails** (and DBSCAN) | 20 min |
-| 08 | [**PCA**](notebooks/08_pca.ipynb) | Shadows of data, principal components as new axes, **64-D digits in 2-D**, compression | 30 min |
-| 09 | [**Build your own neural network**](notebooks/09_build_a_neural_network.ipynb) | ReLU, backprop as a table, **gradient checking**, a NumPy net learning the moons | 40 min |
+The handbook reads like a textbook, in four parts. Each notebook derives the maths step by step (numbered equations you can cite), builds the algorithm from scratch in readable NumPy, checks it against scikit-learn or PyTorch, then covers hyperparameters, messy real-world data and an **interview corner** with write-it-from-memory code.
+
+### Part 0 · Foundations
+
+| # | Notebook | Inside |
+|---|---|---|
+| F1 | [**The math toolkit**](notebooks/00_foundations/01_math_toolkit.ipynb) | vectors, matrices, eigen/SVD, gradients, chain rule, matrix calculus, probability, MLE, Bayes, convexity |
+| F2 | [**Real-world data is messy**](notebooks/00_foundations/02_real_world_data.ipynb) | a messy client extract: parsing, duplicates, sentinels, MCAR/MAR/MNAR, **leakage**, time splits, pipelines |
+| F3 | [**Evaluation metrics**](notebooks/00_foundations/03_evaluation_metrics.ipynb) | precision vs recall explained to a client, cost-based thresholds, ROC/PR from scratch, AUC proof, calibration |
+
+### Part 1 · Supervised learning
+
+| # | Notebook | Inside |
+|---|---|---|
+| S1 | [**Linear regression**](notebooks/01_supervised/01_linear_regression.ipynb) | normal equation derived, projection geometry, coefficient variance, VIF, residual diagnostics |
+| S2 | [**Gradient descent**](notebooks/01_supervised/02_gradient_descent.ipynb) | convergence proof, condition number, SGD, momentum, Adam (matches PyTorch), Rosenbrock race |
+| S3 | [**Logistic regression**](notebooks/01_supervised/03_logistic_regression.ipynb) | cross-entropy from MLE, gradient & Hessian derived, Newton/IRLS, odds ratios, softmax |
+| S4 | [**Regularisation & bias–variance**](notebooks/01_supervised/04_regularization_bias_variance.ipynb) | bias–variance proof + simulation, ridge via SVD, lasso by coordinate descent, CV, learning curves |
+| S5 | [**k-NN & naive Bayes**](notebooks/01_supervised/05_knn_and_naive_bayes.ipynb) | curse of dimensionality quantified, Gaussian NB, a spam filter with Laplace smoothing |
+| S6 | [**Decision trees**](notebooks/01_supervised/06_decision_trees.ipynb) | entropy & Gini derived, CART from scratch, cost-complexity pruning |
+| S7 | [**Random forests, end to end**](notebooks/01_supervised/07_random_forests.ipynb) | why averaging works, OOB, every hyperparameter, tuning, importance traps, a messy churn project |
+| S8 | [**Gradient boosting**](notebooks/01_supervised/08_gradient_boosting.ipynb) | functional gradient descent, **XGBoost gain formula derived** and built, early stopping, monotonic constraints |
+| S9 | [**Support vector machines**](notebooks/01_supervised/09_svm.ipynb) | margin, hinge loss, the dual via KKT, kernel trick, kernel SVM from scratch |
+| S10 | [**Build your own neural network**](notebooks/01_supervised/10_neural_networks.ipynb) | ReLU, backprop as a table, gradient checking, a NumPy net learning the moons |
+| S11 | GPT-2 from scratch *(coming)* | attention maths, causal masks, a tiny GPT trained on a laptop |
+
+### Part 2 · Unsupervised learning
+
+| # | Notebook | Inside |
+|---|---|---|
+| U1 | [**K-means clustering**](notebooks/02_unsupervised/01_kmeans_clustering.ipynb) | assign → move → repeat, the elbow, where k-means fails (and DBSCAN) |
+| U2 | [**PCA**](notebooks/02_unsupervised/02_pca.ipynb) | shadows of data, components as new axes, 64-D digits in 2-D |
+| U3+ | *(coming)* | hierarchical clustering, Gaussian mixtures & EM, **anomaly detection**, **recommender systems** |
+
+### Part 3 · Reinforcement learning *(coming)*
+
+MDPs and the Bellman equations, value & policy iteration, Q-learning, policy gradients.
 
 <table>
 <tr>
-<td align="center"><img src="assets/kmeans.gif" width="330" alt="k-means iterations"/><br/><sub>07 · k-means finding three groups</sub></td>
-<td align="center"><img src="assets/neural_net.gif" width="340" alt="neural network decision boundary forming"/><br/><sub>09 · a 16-neuron NumPy network learning</sub></td>
+<td align="center"><img src="assets/kmeans.gif" width="330" alt="k-means iterations"/><br/><sub>U1 · k-means finding three groups</sub></td>
+<td align="center"><img src="assets/neural_net.gif" width="340" alt="neural network decision boundary forming"/><br/><sub>S10 · a 16-neuron NumPy network learning</sub></td>
 </tr>
 </table>
 
 ```mermaid
 flowchart LR
-    A[01 Fit a line] --> B[02 Gradient descent]
-    B --> C[03 Logistic regression]
-    C --> D[04 Overfitting]
-    D --> E[05 Trees & ensembles]
-    D --> F[06 Measuring models]
-    B --> G[07 K-means]
-    G --> H[08 PCA]
-    C --> I[09 Your own neural network]
-    B --> I
+    F1[F1 Math] --> S1[S1 Linear regression]
+    F2[F2 Messy data] --> S7
+    F3[F3 Metrics] --> S3
+    S1 --> S2[S2 Gradient descent] --> S3[S3 Logistic regression] --> S4[S4 Regularisation]
+    S4 --> S6[S6 Trees] --> S7[S7 Random forests] --> S8[S8 Boosting]
+    S3 --> S9[S9 SVM]
+    S2 --> S10[S10 Neural nets] --> S11[S11 GPT-2]
+    F1 --> U2[U2 PCA]
+    S2 --> U1[U1 K-means]
 ```
 
-**New to ML?** Go 01 → 02 → 03 → 09 for the shortest path to neural networks, then come back for the rest.
+**New to ML?** F1 → S1 → S2 → S3 → S10 is the shortest path to neural networks. **Preparing for interviews?** Every notebook ends with an interview corner.
 
 ## 🚀 Quickstart
 
@@ -89,15 +116,11 @@ This handbook is meant to grow. **You don't need to be an expert**: the best exp
 
 | Topic | The picture that makes it click |
 |---|---|
-| Support vector machines | the widest street between two classes |
-| Naive Bayes | spam words as evidence piling up |
-| k-nearest neighbours | "you are the average of your 5 closest friends" |
 | t-SNE & UMAP | why digits separate when PCA can't |
 | Convolutional neural networks | a filter sliding over an image, lighting up on edges |
-| Your network in PyTorch | notebook 09 in 10 lines, with autograd |
+| Your network in PyTorch | S10 in 10 lines, with autograd |
 | Attention & Transformers | a heatmap of which words look at which |
 | Time-series forecasting basics | lags, seasonality, and the "don't peek at the future" rule |
-| Recommender systems | matrix factorisation as filling in a ratings grid |
 | Bias & fairness | same accuracy, very different error rates per group |
 
 ## 🔗 Related
