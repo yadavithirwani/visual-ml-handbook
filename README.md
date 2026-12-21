@@ -228,6 +228,9 @@ This handbook is meant to grow. **You don't need to be an expert**: the best exp
 | Your network in PyTorch | S10 in 10 lines, with autograd |
 | Time-series forecasting basics | lags, seasonality, and the "don't peek at the future" rule |
 | Bias & fairness | same accuracy, very different error rates per group |
+| NLP 1: text as numbers | bag-of-words & TF-IDF: a document becomes a bar chart of its words |
+| NLP 2: word embeddings | word2vec: king − man + woman lands next to queen |
+| NLP 3: RNNs & LSTMs | a conveyor belt with a memory gate, and why it forgets, which is what attention (S11) fixes |
 
 ## 🔗 Related
 
