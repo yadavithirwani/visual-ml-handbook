@@ -4,7 +4,7 @@
 
 ### Machine learning, drawn first, then derived, then built from scratch
 
-A free textbook in Jupyter notebooks: **23 chapters** across foundations, supervised, unsupervised and reinforcement learning.<br/>From linear regression to **GPT-2**, **random forests**, **EM**, **anomaly detection** and **recommender systems**: every idea starts with a picture, every formula is derived line by line, and every algorithm is written from scratch and checked against scikit-learn, SciPy, PyTorch or Hugging Face.
+A free textbook in Jupyter notebooks: **24 chapters** across foundations, supervised, unsupervised and reinforcement learning.<br/>From linear regression to **GPT-2**, **random forests**, **EM**, **anomaly detection** and **recommender systems**: every idea starts with a picture, every formula is derived line by line, and every algorithm is written from scratch and checked against scikit-learn, SciPy, PyTorch or Hugging Face.
 
 [![Notebooks run](https://github.com/yadavithirwani/visual-ml-handbook/actions/workflows/notebooks.yml/badge.svg)](https://github.com/yadavithirwani/visual-ml-handbook/actions/workflows/notebooks.yml)
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)](#-quickstart)
@@ -84,6 +84,7 @@ flowchart TB
         subgraph DEEP["deep learning"]
             direction LR
             S10["S10 · Neural networks"] --> S11["S11 · Transformers & GPT-2"]
+            S10 --> S12["S12 · TinyNet in PyTorch"]
         end
         LIN --> OTHER --> TREES --> DEEP
     end
@@ -133,6 +134,7 @@ Read it top to bottom: each part is split into tracks, and arrows inside a track
 | S9 | [**Support vector machines**](notebooks/01_supervised/09_svm.ipynb) | margin, hinge loss, the dual via KKT, kernel trick, kernel SVM from scratch |
 | S10 | [**Build your own neural network**](notebooks/01_supervised/10_neural_networks.ipynb) | ReLU, backprop as a table, gradient checking, a NumPy net learning the moons |
 | S11 | [**Transformers & GPT-2 from scratch**](notebooks/01_supervised/11_transformers_gpt2.ipynb) | *Attention Is All You Need* explained with pictures: BPE, positional clocks, √d_k derived, multi-head, GPT-2 in ~100 lines (logits match Hugging Face), a tiny GPT trained on a laptop |
+| S12 | [**TinyNet in PyTorch**](notebooks/01_supervised/12_tinynet_pytorch.ipynb) | check every gradient against NumPy, spot a scaling mistake, compare GD and Adam on two moons |
 
 ### Part 2 · Unsupervised learning
 
@@ -225,7 +227,6 @@ This handbook is meant to grow. **You don't need to be an expert**: the best exp
 |---|---|
 | t-SNE & UMAP | why digits separate when PCA can't |
 | Convolutional neural networks | a filter sliding over an image, lighting up on edges |
-| Your network in PyTorch | S10 in 10 lines, with autograd |
 | Time-series forecasting basics | lags, seasonality, and the "don't peek at the future" rule |
 | Bias & fairness | same accuracy, very different error rates per group |
 | NLP 1: text as numbers | bag-of-words & TF-IDF: a document becomes a bar chart of its words |
